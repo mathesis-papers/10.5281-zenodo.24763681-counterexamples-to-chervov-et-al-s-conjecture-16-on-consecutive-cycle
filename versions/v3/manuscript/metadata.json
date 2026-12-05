@@ -1,0 +1,15 @@
+{
+  "id": "chervov-2026-cayleypy4-conjecture-sixteen-refutation",
+  "revision": 3,
+  "problem_ids": ["chervov-2026-cayleypy4-conjecture-sixteen-refutation"],
+  "topic": "The inverse-closed consecutive-cycle Schreier graph conjecture of Chervov et al.",
+  "title": "Counterexamples to Chervov et al.'s Conjecture 16 on consecutive-cycle Schreier graphs",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We refute the four- and five-cycle clauses of Chervov et al.'s Conjecture 16 (arXiv:2603.22195v1, Section 8.8, pp. 74–75; five-cycle formula on p. 75). At length five, the four-cycle formula conflicts with the source's own Table 2. More generally, for two zeros and N >= 5 with N congruent to 2 modulo 3, the diameter and eccentricity of the sorted word are both (2N-1)/3, one more than predicted. For five-cycles, both statistics are invariant under exchanging the numbers of zeros and ones, but the proposed formula assigns different values to exactly floor((N+1)/4) complementary weight pairs at odd length and to none at even length.",
+  "summary": "The four-cycle family follows from an ordered-residue lower bound and a two-move induction for the diameter. The five-cycle residue classification disproves the eventual formula as stated for both weights; it does not settle the formula restricted to L <= N/2.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/a08fce83f05750b5ec9a34606cfe3fc31e6fafbf/D5/S3/Combinatorics/ShrunkenGrassmannianConjectureSixteenRefutation.lean#L62"
+}

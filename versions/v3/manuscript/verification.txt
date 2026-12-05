@@ -1,0 +1,16 @@
+00111 : 01011, 01101, 01110, 10011 : 11010
+01011 : 00111, 01101, 10101 : 10110, 11100
+01101 : 00111, 01011, 01110, 11001 : 11010
+01110 : 00111, 01101, 10110, 11100 : 10101
+10011 : 00111, 10110, 11001 : 10101
+10101 : 01011, 11010 : 01110, 10011, 11001
+10110 : 01110, 10011, 11010, 11100 : 01011
+11001 : 01101, 10011, 11100 : 10101
+11010 : 10101, 10110, 11100 : 00111, 01101
+11100 : 01110, 10110, 11001, 11010 : 01011
+G_4(2,5): d(00111,11010) = central eccentricity = diameter = 3.
+G_4(2,N): central eccentricity = diameter = (2N-1)/3; 401256 ordered pairs for N = 5, 8, ..., 29.
+G_4(3,6): central eccentricity = 4, diameter = 4; 400 ordered pairs.
+G_4(3,9): central eccentricity = 6, diameter = 7; 7056 ordered pairs.
+Five-cycle floor values: both identities checked for 1 <= t <= 100.
+Five-cycle residue differences and pair counts: 33390 weights checked for 6 <= N <= 257.

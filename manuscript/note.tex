@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\newcommand{\notetitle}{Counterexamples to Chervov et al.'s Conjecture 16 on consecutive-cycle Schreier graphs}
+\hypersetup{pdftitle={\notetitle},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Schreier graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\notetitle}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\[-2pt]
+\small and ChronoAI Pte Ltd, Singapore}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refute the four- and five-cycle clauses of Chervov et al.'s Conjecture~16
+\cite[\S8.8, pp.~74--75, arXiv:2603.22195v1]{source}. At length five, the
+four-cycle formula conflicts with the source's own Table~2. More generally,
+for two zeros and \(N\ge5\) with \(N\equiv2\pmod3\), both the diameter and
+the eccentricity of the sorted word are \((2N-1)/3\), one more than predicted.
+For five-cycles, both statistics are invariant
+under exchanging the numbers of zeros and ones. At each odd length the
+proposed formula assigns different values to exactly \(\lfloor(N+1)/4\rfloor\)
+complementary weight pairs; at even lengths it assigns equal values to every pair.
+\end{abstract}
+
+\section{The four-cycle clause}
+Let \(G_k(L,N)\) have as vertices the binary words of length \(N\) with exactly
+\(L\) zeros. A move rotates a consecutive block of \(k\) positions by one place
+to the left or right, without wrapping the block around the word. Loops can
+be discarded for distance calculations. Write \(e_k(L,N)\) for the largest
+distance from the sorted word \(0^L1^{N-L}\) and \(d_k(L,N)\) for the largest
+distance between any pair of vertices. Distances count moves; both statistics
+can equivalently be defined by their least uniform move budgets when those
+budgets exist. The four-cycle clause of Conjecture~16 predicts \(L(N-L)/3\)
+if \(3\mid L\), and \(\lfloor (L(N-L)+2)/3\rfloor\) otherwise, for \(L\ge2\).
+
+The source's Table~2 (p.~73) already gives \(D_4(5)=3\) and \(D_4(6)=4\) in
+the balanced binary case, where the clause predicts \(2\) at \(L=2\) and
+\(3\) at \(L=3\), respectively. Theorem~\ref{thm:four} certifies the first
+conflict with the stated range ``from \(L\ge2\)'' and makes the distinction
+between diameter and sorted-word eccentricity explicit. The separate
+one-variable formula on p.~68 is headed ``Case \(k=4\) from \(n=11\)''
+\cite[p.~68 and Table~2, p.~73]{source}; neither small case contradicts that
+one-variable formula.
+
+\begin{theorem}\label{thm:four}
+In \(G_4(2,5)\), the distance from \(00111\) to \(11010\) is \(3\), and
+\(e_4(2,5)=d_4(2,5)=3\). The conjectured value at these parameters is \(2\).
+\end{theorem}
+
+\begin{proof}
+The only blocks to rotate are positions \(1\)--\(4\) and \(2\)--\(5\).
+The neighbors of \(00111\) at positive distance one are \(01011,01101,01110,10011\).
+Rotating those four words adds exactly \(10101,10110,11001,11100\) at distance
+two. The remaining word is reached by
+\[
+00111\longrightarrow01011\longrightarrow10101\longrightarrow11010.
+\]
+This gives the distance and the eccentricity. For the diameter, Table~\ref{tab:graph}
+lists the distinct neighbors obtained by the four rotations. The third column
+deletes the row word, its neighbors, and all their neighbors from the ten words.
+For every word in the third column, its row in the table has a neighbor outside
+that column. Since this neighbor cannot be the original word or adjacent to it,
+it is at distance two from it. Hence every pair has distance at most three.
+Finally, the proposed value is \(\lfloor(2\cdot3+2)/3\rfloor=2\).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & Distinct neighbors & Words outside its two-move ball\\
+\midrule
+00111 & 01011, 01101, 01110, 10011 & 11010\\
+01011 & 00111, 01101, 10101 & 10110, 11100\\
+01101 & 00111, 01011, 01110, 11001 & 11010\\
+01110 & 00111, 01101, 10110, 11100 & 10101\\
+10011 & 00111, 10110, 11001 & 10101\\
+10101 & 01011, 11010 & 01110, 10011, 11001\\
+10110 & 01110, 10011, 11010, 11100 & 01011\\
+11001 & 01101, 10011, 11100 & 10101\\
+11010 & 10101, 10110, 11100 & 00111, 01101\\
+11100 & 01110, 10110, 11001, 11010 & 01011\\
+\bottomrule
+\end{tabular}
+\caption{Adjacency and two-move balls in \(G_4(2,5)\).}\label{tab:graph}
+\end{table}
+
+\begin{theorem}\label{thm:family}
+For every integer \(t\ge1\), let \(N=3t+2\). Then
+\[
+e_4(2,N)=d_4(2,N)=2t+1=\frac{2N-1}{3},
+\]
+whereas the four-cycle clause predicts \(2t=(2N-4)/3\).
+\end{theorem}
+
+\begin{proof}
+Identify a word with its two zero positions \((x,y)\), numbered from one
+and ordered by \(x<y\). Consider a path from \((1,2)\) to \((N-2,N)\).
+The sum \(x+y\) increases by \(6t-1\). A single move increases the sum by
+at most three, so a path of at most \(2t\) moves must have exactly \(2t\)
+moves, one increasing the sum by two and all the others by three.
+
+An increase by three moves the sole zero in its block three places to
+the right; it crosses no other zero and preserves both ordered residues
+modulo three. To increase the sum by two, either both zeros shift one
+place to the right, or the first jumps three places to the right over the
+second while the second shifts one place to the left. Thus the ordered
+residues \((1,2)\) can change only to \((2,0)\) or \((1,1)\), not to the
+target residues \((0,2)\). This proves the lower bound.
+
+For the upper bound, induct on \(t\), using Theorem~\ref{thm:four} at
+\(t=1\). For \(N\ge8\), first consider moving both zeros of a word into
+the prefix of length \(N-3\). If only the larger position \(y\) lies
+past that prefix and \(x\le N-4\), rotate the block ending at \(y\) to
+move its last entry to its first position. This sends \(y\) to \(y-3\)
+and moves \(x\), if at all, to \(x+1\le N-3\).
+
+All other words with a zero past the prefix have both zeros among the
+last four positions. If \(x>N-3\), use the block ending at \(x\) to send
+it to \(x-3\le N-4\), then apply the preceding move to \(y\). If
+\(x=N-3\) and \(y<N\), use the block ending at \(y\); the zero from
+\(y\) lands at or before \(N-4\), and the zero from \(x\) lands at
+\(N-2\), so the preceding move applies again. If \((x,y)=(N-3,N)\),
+rotating the last block sends the pair to \((N-3,N-2)\); shift both
+zeros left by one in the block ending at \(N-2\).
+
+Thus each word reaches the prefix in at most two moves, and only a
+word with both zeros in the last four positions can need two. The
+reflected bound holds for the suffix of length \(N-3\). Given two
+words, if each reaches the prefix in at most one move, use the prefix.
+Otherwise, a word needing two moves is already in the suffix, and
+the other can reach it in at most two moves. In either case the two
+words are brought into a common interval of length \(N-3\) for a
+total of at most two moves. By induction they can be joined within
+that interval in at most \(2(t-1)+1\) moves. Reversing the second
+word's approach gives the required distance bound \(2t+1\).
+\end{proof}
+
+Hence \((2,5)\) is the first member of an infinite family (at the smallest
+length \(N>4\)). At weight three, finite distance calculations give
+\(e_4(3,6)=d_4(3,6)=4\), against the predicted \(3\). At \((3,9)\),
+the diameter is \(7\) but the sorted-word eccentricity is \(6\), so the
+prediction of \(6\) fails only for the diameter.
+
+\section{The five-cycle formula}
+Let \(\mathbf{1}_{P}\) be one if \(P\) holds and zero otherwise. The
+five-cycle clause of Conjecture~16 \cite[p.~75]{source} proposes, for
+sufficiently large \(N,L,N-L\),
+the value
+\[
+F(L,N)=\left\lfloor\frac{LN+2}{4}\right\rfloor
+ -2\left\lfloor\frac{L^2}{8}\right\rfloor
+ -\mathbf{1}_{L\equiv2\pmod4}\,\mathbf{1}_{N\equiv2\pmod4}.
+\]
+
+\begin{theorem}\label{thm:five}
+For \(N>5\) and \(0\le L\le N\), the difference \(F(L,N)-F(N-L,N)\)
+depends only on \(N\) and \(L\) modulo \(4\), as follows:
+\[
+\begin{array}{c|rrrr}
+ & \multicolumn{4}{c}{L\bmod4}\\
+N\bmod4 & 0 & 1 & 2 & 3\\ \hline
+0 & 0 & 0 & 0 & 0\\
+1 & 0 & 0 & 1 & -1\\
+2 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & 1 & 0
+\end{array}
+\]
+Thus at odd length there are exactly \(\lfloor(N+1)/4\rfloor\) unordered
+complementary pairs with different predictions, and at even length there
+are none. For each discordant pair, each
+statistic disagrees with its prediction at one or both weights. Both statistics
+therefore violate the predicted formula at arbitrarily large \(N,L,N-L\).
+\end{theorem}
+
+\begin{proof}
+Complementing every bit commutes with each rotation, so it gives an
+isomorphism \(G_5(L,N)\to G_5(N-L,N)\). This preserves the diameter. Reversing
+a word reflects the block of a move and interchanges left and right rotations.
+Reverse-complementation is therefore also an isomorphism, and it sends
+\(0^L1^{N-L}\) to \(0^{N-L}1^L\), preserving the central eccentricity.
+
+Write \([a]_m\) for the remainder of \(a\) modulo \(m\) in \(\{0,\ldots,m-1\}\).
+Removing the floors gives
+\begin{align*}
+4F(L,N)-L(N-L)={}&2-[LN+2]_4+[L^2]_8\\
+&-4\,\mathbf{1}_{L\equiv2\pmod4}\,\mathbf{1}_{N\equiv2\pmod4}.
+\end{align*}
+The square remainder for \(L=0,1,2,3\pmod4\) is \(0,1,4,1\), respectively.
+To obtain each table entry, subtract this expression at \(N-L\) from its
+value at \(L\) and divide by four; the symmetric term \(L(N-L)\) cancels.
+
+For \(N=4q+1\) each discordant pair has one weight congruent to \(2\) modulo
+\(4\); there are \(q\) such weights in \([0,N]\). For \(N=4q+3\) each
+discordant pair has one weight congruent to \(1\) modulo \(4\); there are
+\(q+1\) such weights. Each nonzero table entry forces a disagreement because
+the true statistic is constant on its pair. In particular, at \(N=8t+3\)
+the complementary weights \(4t+1,4t+2\) give a discordant pair with both
+weights tending to infinity as \(t\) tends to infinity.
+\end{proof}
+
+This obstruction uses both complementary weights, as allowed by the stated
+conjecture; it does not determine the true five-cycle values or settle the
+formula restricted to \(L\le N/2\).
+
+\paragraph{Lean coverage.}
+The \href{https://github.com/the-omega-institute/trureturing/blob/a08fce83f05750b5ec9a34606cfe3fc31e6fafbf/D5/S3/Combinatorics/ShrunkenGrassmannianConjectureSixteenRefutation.lean#L62}{four-cycle declaration \texttt{result}}
+proves the refutation for both statistics by exclusion from the two-move ball.
+The \href{https://github.com/the-omega-institute/trureturing/blob/a08fce83f05750b5ec9a34606cfe3fc31e6fafbf/D5/S3/Combinatorics/ShrunkenGrassmannian/FiveCycleRefutation.lean#L214}{five-cycle declaration \texttt{result}}
+proves the eventual refutation using \(N=8t+3\). The exact four-cycle upper
+bounds and the full five-cycle residue classification follow from the written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Chervov et al., \emph{CayleyPy-4: AI-Holography. Towards
+analogs of holographic string dualities for AI tasks. (Preliminary version)},
+2026. \href{https://arxiv.org/html/2603.22195v1#ThmConj16}{arXiv:2603.22195v1,
+\S8.8, Conjecture~16, pp.~74--75}; Table~2, p.~73.
+\end{thebibliography}
+
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang;
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
