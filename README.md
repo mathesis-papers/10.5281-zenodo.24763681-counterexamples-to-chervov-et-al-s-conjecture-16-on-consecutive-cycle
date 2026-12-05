@@ -5,13 +5,15 @@
 We refute the four- and five-cycle clauses of Chervov et al.'s Conjecture 16 (arXiv:2603.22195v1, Section 8.8, pp. 74–75; five-cycle formula on p. 75). At length five, the four-cycle formula conflicts with the source's own Table 2. More generally, for two zeros and N >= 5 with N congruent to 2 modulo 3, the diameter and eccentricity of the sorted word are both (2N-1)/3, one more than predicted. For five-cycles, both statistics are invariant under exchanging the numbers of zeros and ones, but the proposed formula assigns different values to exactly floor((N+1)/4) complementary weight pairs at odd length and to none at even length.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24763682](https://doi.org/10.5281/zenodo.24763682)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24763681](https://doi.org/10.5281/zenodo.24763681)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [chervov-2026-cayleypy4-conjecture-sixteen-refutation](https://mathesis-omega-research.apps.chrono-ai.fun/papers/chervov-2026-cayleypy4-conjecture-sixteen-refutation?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counterexamples to Chervov et al.'s Conjecture 16 on consecutive-cycle Schreier graphs. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/chervov-2026-cayleypy4-conjecture-sixteen-refutation?version=3
+Haobo Ma, Wenlin Zhang (2026). Counterexamples to Chervov et al.'s Conjecture 16 on consecutive-cycle Schreier graphs. Mathesis, version 3. https://doi.org/10.5281/zenodo.24763682
 
 ## Statement progress
 
